@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Тулбар с вложенными меню</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #2e2e2e;
+      color: #e0e0e0;
+    }
+
+    body {
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Левая панель (тулбар) */
+    .sidebar {
+      width: 350px;
+      min-width: 350px;
+      max-width: 350px;
+      background-color: #23272e;
+      color: #e2e2e2;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Кнопки в тулбаре */
+    .sidebar button {
+      color: inherit;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 10px 0;
+      width: 100%;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .sidebar button:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Подменю */
+    .submenu {
+      margin-left: 15px;
+      display: none;
+      padding-left: 10px;
+      border-left: 1px solid #4a4f55;
+    }
+
+    .submenu a, .submenu button {
+      font-size: 14px;
+      color: #b0b0b0;
+      text-decoration: none;
+      cursor: pointer;
+      display: block;
+      margin-bottom: 6px;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .submenu a:hover, .submenu button:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 1050px) {
+      .sidebar {
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+        min-height: 150px;
+        position: relative;
+        box-shadow: none;
+      }
+
+      body {
+        flex-direction: column;
+      }
+
+      .content {
+        padding: 15px;
+      }
+    }
+
+    /* Контентная часть */
+    .content {
+      flex-grow: 1;
+      padding: 30px;
+      background-color: #2e2e2e;
+      color: #e0e0e0;
+      box-sizing: border-box;
+      line-height: 1.65;
+      font-size: 17px;
+    }
+
+    .content-card {
+      background-color: #3a3a3a;
+      color: #f0f0f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .content-card:hover {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Скрытие секций */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+
+
+
+
+  <div class="sidebar">
+    <button onclick="toggleSubmenu('health-submenu')">Health Demia ▼</button>
+    <div id="health-submenu" class="submenu">
+      <button onclick="toggleSubmenu('comfort-submenu')">Комфорт | Віп (7п) ▼</button>
+      <div id="comfort-submenu" class="submenu">
+        <button onclick="toggleSubmenu('factors-submenu')">Фактори здоров'я та як бути здоровим? ▼</button>
+        <div id="factors-submenu" class="submenu">
+          <a onclick="showContent('znajomstvo')">Знаймоство с платформою та як буде проходити навчання?</a>
+          <a onclick="showContent('znajdete')">Що ви знайдете на програмі? </a>
+
+        </div>
+        <button onclick="toggleSubmenu('how_to_analiz-submenu')">Як аналізувати дослідження на правдивість? ▼</button>
+        <div id="how_to_analiz-submenu" class="submenu">
+          <a onclick="showContent('hydration')">Як знання роблять нас менш здоровими?</a>
+
+        </div>
+
+      </div>
+
+      <button onclick="toggleSubmenu('2nd_grade-submenu')">2 СТУПІНЬ (4п) ▼</button>
+      <div id="2nd_grade-submenu" class="submenu">
+        <a onclick="showContent('cardio')">Кардио</a>
+        <a onclick="showContent('strength')">Силовые</a>
+      </div>
+
+      <button onclick="toggleSubmenu('uahc-submenu')">UAHC ▼</button>
+      <div id="uahc-submenu" class="submenu">
+        <a onclick="showContent('cardio')">Кардио</a>
+        <a onclick="showContent('strength')">Силовые</a>
+      </div>
+
+      <button onclick="toggleSubmenu('gentic-submenu')">ГЕНЕТИКА ▼</button>
+      <div id="gentic-submenu" class="submenu">
+        <a onclick="showContent('cardio')">Кардио</a>
+        <a onclick="showContent('strength')">Силовые</a>
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+
+
+
+  <div class="content">
+
+    <div id="znajomstvo" class="content-section hidden">
+      <div class = content-card>
+        <h2 style="text-align: center;">Знайомство з платформою та як буде проходити навчання?</h2>
+      </div>
+      <div class = content-card>
+        <p>1. Як виглядає інтерфейс платформи з уроками</p>
+        <p>2. В якому темпі проходити завдання курсу</p>
+        <p>3. Скільки триває підтримка кураторів.</p>
+        <p>4. З чого складається модуль і який вигляд він має на платформі</p>
+        <p>5. Де шукати презентацію уроку</p>
+        <p>6. Як краще вести конспекти на курсі</p>
+        <p>7. Для чого проходити тестування на курсі</p>
+        <p>8. Як на платформі скласти тест.</p>
+        <p>9. Завдання із зірочкою. Для чого їх виконувати</p>
+        <p>10. Де шукати кураторів та з яких питань до них звернутися.</p>
+        <p>11. Навіщо вам загальний телеграм-канал курсу</p>
+        <p>12. Як отримати диплом після закінчення курсу</p>
+      </div>
+      <div class = content-card>
+        <video controls width="100%" style="max-width: 1050px;">
+          <source src="HealthDemia/Comfort_VIP(7p)/Videos/Знаимоство%20с%20платформою%20та%20як%20буде%20проходити%20навчання.mp4" type="video/mp4">
+          Ваш браузер не підтримує відео.
+        </video>
+      </div>
+      <div class = content-card>
+        <p>1. Для чого проходити опитування наприкінці модулю ?</p>
+        <p>1. Де знайти тести.</p>
+        <p>1. Як виконувати завдання із зірочками.</p>
+        <p>1. Як побачити відповідь куратора на завдання із зірочкою.</p>
+      </div>
+      <div class = content-card>
+        <video controls width="100%" style="max-width: 1050px;">
+          <source src="HealthDemia/Comfort_VIP(7p)/Videos/Знаимоство%20с%20платформою%20та%20як%20буде%20проходити%20навчання-01.mp4" type="video/mp4">
+          Ваш браузер не підтримує відео.
+        </video>
+      </div>
+    </div>
+
+    <div id="znajdete" class="content-section hidden">
+      <div class = content-card>
+        <h2 style="text-align: center;">Що ви знайдете на програмі? </h2>
+      </div>
+      <div class = content-card>
+        Ласкаво просимо до Health-Демії🥳
+        Ми впевнені, що ви зможете досягти чудових результатів і отримати багато цінних знань під час проходження.
+        Пам'ятайте, що ваш розвиток - це постійний процес, і ми раді, що ви обрали саме Health-Демію для його підтримки🌟
+        Перш за все, на цьому уроці ми познайомимося, і ви більше дізнаєтеся про автора курсу.
+        Також ви дізнаєтеся, які знання та навички вас чекають впродовж курсу, і які перспективи вас очікують на особистому
+        та професійному шляху після його завершення.
+        <br>Вперед до нових знань!🚀
+      </div>
+      <div class = content-card>
+        <video controls width="100%" style="max-width: 1050px;">
+          <source src="HealthDemia/Comfort_VIP(7p)/Videos/Що%20ви%20знаидете%20на%20програмі.mp4" type="video/mp4">
+          Ваш браузер не підтримує відео.
+        </video>
+      </div>
+      <div class = content-card>
+        <p>00:00 - вступ</p>
+        <p>00:38 - про автора</p>
+        <p>3:17 - загальний результат І ступеню</p>
+        <p>7:03 - для себе</p>
+        <p>8:16 - для професійного коуча</p>
+        <p>11:09 - ступінь ІІ</p>
+        <p>14:40 - необхідність першого ступеню перед другим</p>
+        <p>16:20 - ієрархічність знань</p>
+        <p>17:59 - динамічність знань</p>
+      </div>
+      <div class = content-card>
+        <a href="HealthDemia/Comfort_VIP(7p)/Documents/shho_vi_znaidete_na_programi_2.pdf" target="_blank" style="font-size: 18px; color: #3366cc; text-decoration: underline;">
+          📄 Відкрити PDF-файл: "shho_vi_znaidete_na_programi_2.pdf""
+        </a>
+      </div>
+    </div>
+
+
+    <div id="vitamins" class="content-section hidden">
+      <h2>Витамины</h2>
+      <p>Информация о витаминах и их пользе для организма.</p>
+    </div>
+
+    <div id="hydration" class="content-section hidden">
+      <h2>Гидратация</h2>
+      <p>Значение воды и советы по поддержанию водного баланса.</p>
+    </div>
+
+    <div id="cardio" class="content-section hidden">
+      <h2>Кардио</h2>
+      <p>Кардионагрузки для укрепления сердца и выносливости.</p>
+    </div>
+
+    <div id="strength" class="content-section hidden">
+      <h2>Силовые</h2>
+      <p>Упражнения на силу и рост мышц.</p>
+    </div>
+
+    <div id="mental" class="content-section hidden">
+      <h2>Ментальное здоровье</h2>
+      <p>Техники расслабления, медитация и психическое благополучие.</p>
+    </div>
+
+    <div id="text" class="content-section hidden">
+      <h2>Пример текста</h2>
+      <p>Это текст, который появляется при нажатии на "Текст".</p>
+    </div>
+
+    <div id="video" class="content-section hidden">
+      <h2>Пример видео</h2>
+      <video controls width="400">
+        <source src="sample.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+      </video>
+    </div>
+  </div>
+
+
+
+
+
+
+  <script>
+  function showContent(id) {
+    document.querySelectorAll('.content-section').forEach(section => {
+      section.classList.add('hidden');
+    });
+
+    const target = document.getElementById(id);
+    if (target) {
+      target.classList.remove('hidden');
+      localStorage.setItem('activeSection', id);
+    }
+  }
+
+  function toggleSubmenu(id) {
+    const submenu = document.getElementById(id);
+    const isVisible = submenu.style.display === 'block';
+    submenu.style.display = isVisible ? 'none' : 'block';
+
+    // Сохраняем состояние (true/false)
+    localStorage.setItem('submenu_' + id, !isVisible);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    // Восстановить активную секцию
+    const savedSection = localStorage.getItem('activeSection');
+    if (savedSection) {
+      showContent(savedSection);
+    }
+
+    // Восстановить состояние всех подменю
+    document.querySelectorAll('.submenu').forEach(submenu => {
+      const id = submenu.id;
+      const savedState = localStorage.getItem('submenu_' + id);
+      if (savedState === 'true') {
+        submenu.style.display = 'block';
+      } else {
+        submenu.style.display = 'none';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
